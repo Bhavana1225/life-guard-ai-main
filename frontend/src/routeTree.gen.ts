@@ -17,6 +17,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EmergencyRouteImport } from './routes/emergency'
 import { Route as ExplainRouteImport } from './routes/explain'
 import { Route as NearbyRouteImport } from './routes/nearby'
+import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as RecommendationsRouteImport } from './routes/recommendations'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RiskRouteImport } from './routes/risk'
@@ -63,6 +64,11 @@ const NearbyRoute = NearbyRouteImport.update({
   path: '/nearby',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OverviewRoute = OverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecommendationsRoute = RecommendationsRouteImport.update({
   id: '/recommendations',
   path: '/recommendations',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/emergency': typeof EmergencyRoute
   '/explain': typeof ExplainRoute
   '/nearby': typeof NearbyRoute
+  '/overview': typeof OverviewRoute
   '/recommendations': typeof RecommendationsRoute
   '/reports': typeof ReportsRoute
   '/risk': typeof RiskRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/emergency': typeof EmergencyRoute
   '/explain': typeof ExplainRoute
   '/nearby': typeof NearbyRoute
+  '/overview': typeof OverviewRoute
   '/recommendations': typeof RecommendationsRoute
   '/reports': typeof ReportsRoute
   '/risk': typeof RiskRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/emergency': typeof EmergencyRoute
   '/explain': typeof ExplainRoute
   '/nearby': typeof NearbyRoute
+  '/overview': typeof OverviewRoute
   '/recommendations': typeof RecommendationsRoute
   '/reports': typeof ReportsRoute
   '/risk': typeof RiskRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/emergency'
     | '/explain'
     | '/nearby'
+    | '/overview'
     | '/recommendations'
     | '/reports'
     | '/risk'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/emergency'
     | '/explain'
     | '/nearby'
+    | '/overview'
     | '/recommendations'
     | '/reports'
     | '/risk'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/emergency'
     | '/explain'
     | '/nearby'
+    | '/overview'
     | '/recommendations'
     | '/reports'
     | '/risk'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   EmergencyRoute: typeof EmergencyRoute
   ExplainRoute: typeof ExplainRoute
   NearbyRoute: typeof NearbyRoute
+  OverviewRoute: typeof OverviewRoute
   RecommendationsRoute: typeof RecommendationsRoute
   ReportsRoute: typeof ReportsRoute
   RiskRoute: typeof RiskRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NearbyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/overview': {
+      id: '/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof OverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recommendations': {
       id: '/recommendations'
       path: '/recommendations'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   EmergencyRoute: EmergencyRoute,
   ExplainRoute: ExplainRoute,
   NearbyRoute: NearbyRoute,
+  OverviewRoute: OverviewRoute,
   RecommendationsRoute: RecommendationsRoute,
   ReportsRoute: ReportsRoute,
   RiskRoute: RiskRoute,

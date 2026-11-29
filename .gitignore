@@ -86,3 +86,6 @@ backend/questions.npy
 
 # Large training dataset
 backend/datasets/natural remedies/train.csv
+dl_venv/
+
+datasets/HAM10000/
